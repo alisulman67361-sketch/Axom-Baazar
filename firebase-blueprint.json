@@ -1,0 +1,158 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product item managed by admins and browsed by customers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": {
+          "type": "string",
+          "enum": ["fashion", "electronics", "home", "beauty", "sports", "books", "footwear", "accessories"]
+        },
+        "subCategory": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "illustrationKey": { "type": "string", "maxLength": 40 },
+        "variants": { "type": "array" },
+        "variantLabel": { "type": "string", "maxLength": 40 },
+        "isBestDeal": { "type": "boolean" },
+        "inStock": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "subCategory", "price", "originalPrice", "stock", "rating", "reviewCount", "description", "inStock", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer product review and star rating under a product.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "rating", "comment", "createdAt"]
+    },
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Non-PII customer display summary for storefront and admin customer metrics.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "ordersCount": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "ordersCount", "totalSpent", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII document storing email, phone, saved addresses, and wishlist.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "addresses": { "type": "array" },
+        "wishlistIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "addresses", "wishlistIds", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record with payment status, shipping address, and status progression.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "packed", "shipped", "out_for_delivery", "delivered", "cancelled"]
+        },
+        "statusStep": { "type": "number" },
+        "estimatedDelivery": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "address": { "type": "object" },
+        "paymentMethod": { "type": "string", "enum": ["upi", "card", "cod"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "pending_cod"] },
+        "paymentLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "paymentReference": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "total": { "type": "number" },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "status",
+        "statusStep",
+        "estimatedDelivery",
+        "address",
+        "paymentMethod",
+        "paymentStatus",
+        "paymentLabel",
+        "paymentReference",
+        "subtotal",
+        "discount",
+        "deliveryFee",
+        "total",
+        "items",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin allowlist entry keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable product catalog writable only by admins."
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Product reviews subcollection guarded by parent product existence."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public-safe user summary; PII is isolated in private subcollection."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "PII-isolated private profile (email, phone, addresses, wishlist)."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders readable by owner or admin; status updates gated to admin or pre-dispatch cancellation."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin allowlist readable by admins and self."
+    }
+  }
+}
